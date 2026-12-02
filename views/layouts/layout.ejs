@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Website</title>
+
+    <link rel="stylesheet" href="/styles/course.css">
+
+    <style>
+      .menu {
+        background-color: lightgray;
+        display: flex;
+        gap: 2px;
+        list-style: none;
+        width: fit-content;
+        margin: 0 auto;
+        padding: 0;
+      }
+
+      .menu .item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 90px;
+        width: 130px;
+        padding: 20px;
+        background-color: #2f2f2f;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .menu .item:hover {
+        background-color: #f58220;
+      }
+
+      .menu .item.active {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <%
+      var activePage =
+        typeof currentPage !== 'undefined' ? currentPage : '';
+    %>
+
+    <nav aria-label="Main navigation">
+      <ul class="menu">
+        <li>
+          <a
+            href="/"
+            class="item <%= activePage === 'home' ? 'active' : '' %>"
+          >Home</a>
+        </li>
+
+        <li>
+          <a
+            href="/syllabus"
+            class="item <%= activePage === 'syllabus' ? 'active' : '' %>"
+          >Syllabus</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <%- body %>
+    </main>
+  </body>
+</html>
