@@ -4,42 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Course Website</title>
-
-    <link rel="stylesheet" href="/styles/course.css">
+    <title>
+      <%= typeof pageTitle !== 'undefined' ? pageTitle : 'Course Website' %>
+    </title>
 
     <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: #222;
+      }
+
+      nav {
+        background-color: black;
+      }
+
       .menu {
-        background-color: lightgray;
         display: flex;
-        gap: 2px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
         list-style: none;
-        width: fit-content;
-        margin: 0 auto;
-        padding: 0;
+        margin: 0;
+        padding: 18px;
       }
 
       .menu .item {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        height: 90px;
-        width: 130px;
-        padding: 20px;
-        background-color: #2f2f2f;
         color: white;
         text-decoration: none;
-        cursor: pointer;
-      }
-
-      .menu .item:hover {
-        background-color: #f58220;
-      }
-
-      .menu .item.active {
-        text-decoration: underline;
         text-underline-offset: 5px;
+      }
+
+      .menu .item:hover,
+      .menu .item:focus-visible,
+      .menu .item.active {
+        color: #f58220;
+        text-decoration: underline;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      main img {
+        max-width: 100%;
+        height: auto;
       }
     </style>
   </head>
@@ -56,6 +68,7 @@
           <a
             href="/"
             class="item <%= activePage === 'home' ? 'active' : '' %>"
+            <%- activePage === 'home' ? 'aria-current="page"' : '' %>
           >Home</a>
         </li>
 
@@ -63,7 +76,16 @@
           <a
             href="/syllabus"
             class="item <%= activePage === 'syllabus' ? 'active' : '' %>"
+            <%- activePage === 'syllabus' ? 'aria-current="page"' : '' %>
           >Syllabus</a>
+        </li>
+
+        <li>
+          <a
+            href="/professor"
+            class="item <%= activePage === 'professor' ? 'active' : '' %>"
+            <%- activePage === 'professor' ? 'aria-current="page"' : '' %>
+          >Professor</a>
         </li>
       </ul>
     </nav>
