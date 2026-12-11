@@ -1,26 +1,30 @@
-# assignment-9
+# ECCS 2441 Web Development Course Website
 
-a [Sails v1](https://sailsjs.com) application
+A course website for current and prospective Ohio Northern University students. It introduces the course and professor and has the syllabus, topic overviews, exam study guides, and final project instructions into one place.
 
+## Links 
 
-### Links
+Open [http://localhost:1337](http://localhost:1337) (http://localhost:1337/new-post) (http://localhost:1337/edit-posts)
 
-+ [Sails framework documentation](https://sailsjs.com/get-started)
-+ [Version notes / upgrading](https://sailsjs.com/documentation/upgrading)
-+ [Deployment tips](https://sailsjs.com/documentation/concepts/deployment)
-+ [Community support options](https://sailsjs.com/support)
-+ [Professional / enterprise options](https://sailsjs.com/enterprise)
+## Pages
+ Home - '/' - Course introduction and links to key pages 
+ Syllabus - `/syllabus` - Course objectives, grading, and policies 
+ Professor - `/professor` - Dr. Kropp’s biography and contact information 
+ Course Resources - `/blog` - Class Overview posts, three midterm study guides, and final project instructions 
 
+## Manage posts
 
-### Version info
+- Open `/new-post` to create a post.
+- Open `/edit-posts` and select a post to edit or delete it.
 
-This app was originally generated on Mon Nov 09 2026 20:36:16 GMT-0500 (Eastern Standard Time) using Sails v1.5.18.
+The post management pages are accessed by typing their URLs. They do not require a login, so run this version locally for the class demo.
 
-<!-- Internally, Sails used [`sails-generate@2.0.14`](https://github.com/balderdashy/sails-generate/tree/v2.0.14/lib/core-generators/new). -->
+## Project structure
 
+- `config/routes.js` connects URLs to pages and controller actions.
+- `api/controllers/PostController.js` lists, displays, creates, updates, and deletes posts.
+- `api/models/Post.js` defines the title, content, and section stored for each post.
+- `views/` contains the EJS pages and shared navigation layout.
+- `assets/images/` and `assets/pdfs/` contain the site images and PDF resources.
 
-
-<!--
-Note:  Generators are usually run using the globally-installed `sails` CLI (command-line interface).  This CLI version is _environment-specific_ rather than app-specific, thus over time, as a project's dependencies are upgraded or the project is worked on by different developers on different computers using different versions of Node.js, the Sails dependency in its package.json file may differ from the globally-installed Sails CLI release it was originally generated with.  (Be sure to always check out the relevant [upgrading guides](https://sailsjs.com/upgrading) before upgrading the version of Sails used by your app.  If you're stuck, [get help here](https://sailsjs.com/support).)
--->
 
