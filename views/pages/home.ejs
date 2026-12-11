@@ -1,14 +1,80 @@
+<style>
+  .home {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+    font: 16px/24px Arial, sans-serif;
+    color: #171717;
+  }
 
-<section>
-  <h1>Web Development</h1>
+  .home .intro {
+    background: #f6f6f6;
+    border-left: 5px solid #f58220;
+    padding: clamp(24px, 5vw, 56px);
+  }
 
-  <p>
-    Welcome to Web Development. In this course, we learn
-    how to build websites using HTML, CSS, JavaScript, and Sails.
-  </p>
+  .home .intro h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    margin: 8px 0 16px;
+  }
 
-  <p>
-    Visit the syllabus page for course policies, assignments,
-    and other course information.
-  </p>
-</section>
+  .home .intro p {
+    max-width: 55ch;
+  }
+
+  .home .button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #f58220;
+    color: #171717;
+    font-weight: bold;
+    border-radius: 4px;
+  }
+
+  .home .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .home .cards section {
+    border: 1px solid #ccc;
+    padding: 20px;
+  }
+
+  .home .cards h2 {
+    margin: 0;
+  }
+
+  .home .cards a {
+    color: #8a3c00;
+  }
+</style>
+
+<div class="home">
+  <section class="intro">
+    <p>ECCS 2441 · Web Development</p>
+    <h1>Build for the Web</h1>
+    <p>
+      Learn how to build websites with HTML, CSS, JavaScript, and Sails.
+      Review the topics we cover in class, find exam study guides, and
+      get the instructions for the final project.
+    </p>
+    <a class="button" href="/blog">Explore Course Resources</a>
+  </section>
+
+  <div class="cards">
+    <section>
+      <h2><a href="/syllabus">Syllabus</a></h2>
+      <p>Find course expectations, policies, and class information.</p>
+    </section>
+
+    <section>
+      <h2><a href="/professor">Meet Dr. Kropp</a></h2>
+      <p>Learn about your professor and find his contact information.</p>
+    </section>
+  </div>
+</div>

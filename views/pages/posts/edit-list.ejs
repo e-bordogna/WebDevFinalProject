@@ -1,0 +1,47 @@
+<style>
+  .edit-list {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+    font: 16px/24px Arial, sans-serif;
+    color: #171717;
+  }
+
+  .edit-list .panel {
+    padding: 20px 24px;
+    background: #f6f6f6;
+    border-left: 5px solid #f58220;
+  }
+
+  .edit-list ul {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .edit-list li + li {
+    margin-top: 4px;
+  }
+
+  .edit-list a {
+    color: #8a3c00;
+    overflow-wrap: anywhere;
+  }
+</style>
+
+<div class="edit-list">
+  <h1>Edit Posts</h1>
+  <p>Choose a post to edit.</p>
+
+  <div class="panel">
+    <% if (posts.length === 0) { %>
+      <p>No posts are available to edit yet.</p>
+    <% } else { %>
+      <ul>
+        <% posts.forEach(function (post) { %>
+          <li><a href="/edit-posts/<%= post.id %>"><%= post.title %></a></li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </div>
+</div>

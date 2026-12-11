@@ -1,0 +1,96 @@
+<style>
+  .resources {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+    font: 16px/24px Arial, sans-serif;
+    color: #171717;
+  }
+
+  .resources h1 {
+    margin: 0 0 16px;
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .resources h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .resources section {
+    margin: 20px 0;
+    padding: 20px 24px;
+    background: #f6f6f6;
+    border-left: 5px solid #f58220;
+  }
+
+  .resources ul {
+    margin: 12px 0;
+    padding-left: 22px;
+  }
+
+  .resources li + li {
+    margin-top: 4px;
+  }
+
+  .resources a {
+    color: #8a3c00;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .resources a:hover{
+    color: #171717;
+  }
+</style>
+
+<div class="resources">
+  <h1>Course Resources</h1>
+
+  <%
+    const sections = [
+      { value: 'overview', label: 'Class Overview' },
+      { value: 'study', label: 'Study Material' },
+      { value: 'project', label: 'Project' }
+    ];
+  %>
+
+  <% sections.forEach(function (section) { %>
+    <section>
+      <h2><%= section.label %></h2>
+
+      <% if (section.value === 'study') { %>
+        <ul>
+          <li><a href="/pdfs/midterm%201%20Study%20Guide.pdf">Midterm 1 Study Guide (PDF)</a></li>
+          <li><a href="/pdfs/midterm%202%20Study%20Guide.pdf">Midterm 2 Study Guide (PDF)</a></li>
+          <li><a href="/pdfs/midterm%203%20Study%20Guide.pdf">Midterm 3 Study Guide (PDF)</a></li>
+        </ul>
+      <% } %>
+
+      <% if (section.value === 'project') { %>
+        <p>
+          <a href="/pdfs/Web%20Development%20Final%20Project.pdf">
+            Final Project Instructions (PDF)
+          </a>
+        </p>
+      <% } %>
+
+      <% const matchingPosts = posts.filter(function (post) {
+        return (post.section || 'overview') === section.value;
+      }); %>
+
+      <% if (matchingPosts.length > 0) { %>
+        <ul>
+          <% matchingPosts.forEach(function (post) { %>
+            <li><a href="/blog/<%= post.id %>"><%= post.title %></a></li>
+          <% }); %>
+        </ul>
+      <% } else if (section.value === 'overview') { %>
+        <p>No class overview posts yet.</p>
+      <% } %>
+    </section>
+  <% }); %>
+</div>

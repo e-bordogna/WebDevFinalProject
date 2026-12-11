@@ -1,30 +1,33 @@
-/**
- * Seed Function
- * (sails.config.bootstrap)
- *
- * A function that runs just before your Sails app gets lifted.
- * > Need more flexibility?  You can also create a hook.
- *
- * For more information on seeding your app with fake data, check out:
- * https://sailsjs.com/config/bootstrap
- */
+module.exports.bootstrap = async function () {
+  const postCount = await Post.count();
 
-module.exports.bootstrap = async function() {
-
-  // By convention, this is a good place to set up fake data during development.
-  //
-  // For example:
-  // ```
-  // // Set up fake development data (or if we already have some, avast)
-  // if (await User.count() > 0) {
-  //   return;
-  // }
-  //
-  // await User.createEach([
-  //   { emailAddress: 'ry@example.com', fullName: 'Ryan Dahl', },
-  //   { emailAddress: 'rachael@example.com', fullName: 'Rachael Shaw', },
-  //   // etc.
-  // ]);
-  // ```
-
+  if (postCount === 0) {
+    await Post.createEach([
+      {
+        title: 'HTML Basics',
+        content:
+          'HTML gives a webpage its structure.\n\n' +
+          'Headings organize content, paragraphs contain text, ' +
+          'and links connect pages.\n\n' +
+          'Review: What is the difference between an h1 element ' +
+          'and a p element?'
+      },
+      {
+        title: 'CSS Basics',
+        content:
+          'CSS controls how a webpage looks.\n\n' +
+          'Selectors choose which elements to style. Properties ' +
+          'such as color, padding, and margin change their appearance.\n\n' +
+          'Review: What is the difference between margin and padding?'
+      },
+      {
+        title: 'Sails Models, Views, and Controllers',
+        content:
+          'Models define the data stored by the application.\n\n' +
+          'Views display information using EJS templates.\n\n' +
+          'Controllers handle requests and connect models to views.\n\n' +
+          'Review: Which part saves a submitted study-material post?'
+      }
+    ]);
+  }
 };

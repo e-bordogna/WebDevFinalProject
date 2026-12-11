@@ -1,56 +1,76 @@
-<section>
- <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <title>ECCS 2441 - Web Development Syllabus</title> 
-    <style>
-    body {
-      background-image: linear-gradient(rgba(255,255,255,0.87), rgba(255,255,255,0.87)), url('/images/background.png');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      background-position: center;
-      text-align: center;
-      }
-      h1,h2{
-        font-weight: bold;
-        text-decoration: underline;
-        font-style: italic;
-      }
-      .Professor {
-        font-size: 25px;
-        text-decoration: underline;
-        font-weight: bold;
-      }
-      table {
-        margin: 0 auto;
-        
-      }
-     main ol,
-      main ul {
-      width: fit-content;
-      margin: 0 auto;
-      text-align: left;
-      }
-      #ai-policy-image {
-        width: 50%;
-        height: auto;
-      }
-      
+<style>
+  .syllabus table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
 
-    
+  .syllabus th,
+  .syllabus td {
+    border: 1px solid #888;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
 
-    </style>
-  </head>
+  .syllabus th {
+    background: #171717;
+    color: white;
+    border-bottom: 3px solid #f58220;
+  }
+
+  .syllabus tr:nth-child(even) td {
+   background: #ededed;
+  }
   
-<body>
+  .syllabus {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+    font: 16px/24px Arial, sans-serif;
+    color: #171717;
+    text-align: left;
+  }
 
+  .syllabus .panel {
+    background: #f6f6f6;
+    border-left: 5px solid #f58220;
+    padding: 24px;
+    overflow-x: auto;
+  }
 
-<h1 id="course-title">ECCS 2441: Web Development</h1>
+  .syllabus h1 {
+    font-size: 36px;
+    line-height: 42px;
+    margin: 0 0 16px;
+  }
+
+  .syllabus .Professor {
+    font-size: 25px;
+    font-weight: bold;
+  }
+
+  .syllabus img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .syllabus #ai-policy-image {
+    width: 480px;
+  }
+
+  .syllabus a {
+    color: #8a3c00;
+  }
+</style>
+
+<div class="syllabus">
+  <div class="panel">
+<h1 id="course-title">Syllabus</h1>
 <p>or, bettering our world through Web Development.</p>
 <p>Ohio Northern University, Fall 2026</p>
-<p class="Professor"><u><b>Dr. Ian Kropp</u> </b>  </p>
+<p class="Professor">Dr. Ian Kropp</p>
 
 <img src="/images/ian_kropp_2.jpg" alt="Photo of Dr. Kropp">
 
@@ -347,7 +367,5 @@
     See ONU common course policies 
     <a href="https://my.onu.edu/registrars_office/policies">here</a>.
 </p>
-
-</body>
-</html>
-</section>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<style>
+  .post {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+    font: 16px/24px Arial, sans-serif;
+    color: #171717;
+  }
+
+  .post a {
+    color: #8a3c00;
+  }
+
+  .post article {
+    padding: 24px;
+    background: #f6f6f6;
+    border-left: 5px solid #f58220;
+    overflow-wrap: anywhere;
+  }
+
+  .post h1 {
+    margin: 0 0 16px;
+    line-height: 36px;
+  }
+
+  .post .text {
+    white-space: pre-wrap;
+  }
+</style>
+
+<div class="post">
+  <p><a href="/blog">Back to Course Resources</a></p>
+
+  <article>
+    <h1><%= post.title %></h1>
+    <div class="text"><%= post.content %></div>
+  </article>
+</div>
